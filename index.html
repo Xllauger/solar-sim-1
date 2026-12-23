@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solar System — Three.js Simulator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <div id="hud" class="panel">
+    <h1>&#9728; SOLAR SYSTEM</h1>
+    <div class="btnrow">
+      <button id="pause">&#10531; Pause</button>
+      <button id="now" title="Sync the simulation to the current real date">&#128197; Now</button>
+      <button id="home" title="Return the camera to the initial overview position">&#8962; Reset</button>
+    </div>
+    <div id="time">&mdash;</div>
+    <div class="row">
+      <label for="speed">Speed</label>
+      <input type="range" id="speed" min="0" max="4" step="1" value="0">
+    </div>
+    <div class="row"><span id="speed-value">1 hour/s</span></div>
+    <div class="options">
+      <label><input type="checkbox" id="orbits" checked> Orbits</label>
+      <label><input type="checkbox" id="labels" checked> Labels</label>
+      <label><input type="checkbox" id="moon-labels"> Moon labels</label>
+      <label><input type="checkbox" id="belt" checked> Asteroid belt</label>
+      <label><input type="checkbox" id="dwarfs" checked> Dwarf planets</label>
+    </div>
+    <div class="hint">Drag to rotate &middot; Scroll to zoom &middot; Click a body to zoom in &amp; follow &middot; &#8962; Reset returns to the overview &middot; &#128197; Now = today's date</div>
+  </div>
+
+  <div id="info" class="panel hidden">
+    <button id="info-close" title="Close">&#10005;</button>
+    <div id="info-content"></div>
+  </div>
+
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/OrbitControls.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
